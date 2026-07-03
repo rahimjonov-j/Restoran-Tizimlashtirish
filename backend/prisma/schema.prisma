@@ -1,0 +1,283 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RestaurantStatus {
+  ACTIVE
+  BLOCKED
+}
+
+enum Role {
+  SUPERADMIN
+  ADMIN
+  WAITER
+}
+
+enum TableStatus {
+  FREE
+  OCCUPIED
+  BILL_REQUESTED
+}
+
+enum OrderStatus {
+  SENT
+  PREPARING
+  READY
+  CLOSED
+}
+
+enum OrderItemStatus {
+  PENDING
+  PREPARING
+  READY
+  SERVED
+}
+
+enum PrintJobStatus {
+  PENDING
+  PRINTED
+  FAILED
+}
+
+enum DiscountType {
+  PERCENT
+  AMOUNT
+}
+
+enum DiscountTarget {
+  ITEM
+  ORDER
+}
+
+model Restaurant {
+  id        String           @id @default(uuid())
+  name      String
+  address   String
+  phone     String
+  status    RestaurantStatus @default(ACTIVE)
+  tariff    String           @default("basic")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  userLinks  UserRestaurant[]
+  stations   Station[]
+  categories Category[]
+  menuItems  MenuItem[]
+  halls      Hall[]
+  tables     Table[]
+  orders     Order[]
+  orderItems OrderItem[]
+  printJobs  PrintJob[]
+  discounts  Discount[]
+  expenses   Expense[]
+
+  @@index([status])
+  @@map("restaurants")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  phone        String   @unique
+  passwordHash String   @map("password_hash")
+  pinHash      String?  @map("pin_hash")
+  role         Role
+  isBlocked    Boolean  @default(false) @map("is_blocked")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  restaurantLinks UserRestaurant[]
+  ordersTaken     Order[]          @relation("WaiterOrders")
+
+  @@map("users")
+}
+
+model UserRestaurant {
+  userId       String @map("user_id")
+  restaurantId String @map("restaurant_id")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@id([userId, restaurantId])
+  @@index([restaurantId])
+  @@map("user_restaurants")
+}
+
+model Station {
+  id           String  @id @default(uuid())
+  restaurantId String  @map("restaurant_id")
+  name         String
+  printerIp    String? @map("printer_ip")
+  printerPort  Int?    @map("printer_port")
+  isActive     Boolean @default(true) @map("is_active")
+
+  restaurant Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  menuItems  MenuItem[]
+  orderItems OrderItem[]
+  printJobs  PrintJob[]
+
+  @@index([restaurantId])
+  @@map("stations")
+}
+
+model Category {
+  id           String @id @default(uuid())
+  restaurantId String @map("restaurant_id")
+  name         String
+  sortOrder    Int    @default(0) @map("sort_order")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  menuItems  MenuItem[]
+
+  @@index([restaurantId, sortOrder])
+  @@map("categories")
+}
+
+model MenuItem {
+  id           String  @id @default(uuid())
+  restaurantId String  @map("restaurant_id")
+  categoryId   String  @map("category_id")
+  stationId    String  @map("station_id")
+  name         String
+  price        Int
+  imageUrl     String? @map("image_url")
+  isAvailable  Boolean @default(true) @map("is_available")
+
+  restaurant Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  category   Category    @relation(fields: [categoryId], references: [id])
+  station    Station     @relation(fields: [stationId], references: [id])
+  orderItems OrderItem[]
+  discounts  Discount[]
+
+  @@index([restaurantId, categoryId])
+  @@index([restaurantId, isAvailable])
+  @@map("menu_items")
+}
+
+model Hall {
+  id           String @id @default(uuid())
+  restaurantId String @map("restaurant_id")
+  name         String
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  tables     Table[]
+
+  @@index([restaurantId])
+  @@map("halls")
+}
+
+model Table {
+  id           String      @id @default(uuid())
+  hallId       String      @map("hall_id")
+  restaurantId String      @map("restaurant_id")
+  number       Int
+  status       TableStatus @default(FREE)
+
+  hall       Hall       @relation(fields: [hallId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orders     Order[]
+
+  @@unique([hallId, number])
+  @@index([restaurantId, hallId])
+  @@map("tables")
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  restaurantId   String      @map("restaurant_id")
+  tableId        String      @map("table_id")
+  waiterId       String      @map("waiter_id")
+  status         OrderStatus @default(SENT)
+  total          Int         @default(0)
+  discountAmount Int         @default(0) @map("discount_amount")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  syncedAt       DateTime?   @map("synced_at")
+
+  restaurant Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  table      Table       @relation(fields: [tableId], references: [id])
+  waiter     User        @relation("WaiterOrders", fields: [waiterId], references: [id])
+  items      OrderItem[]
+  printJobs  PrintJob[]
+
+  @@index([restaurantId, createdAt])
+  @@index([restaurantId, status])
+  @@index([restaurantId, waiterId, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id           String          @id @default(uuid())
+  orderId      String          @map("order_id")
+  restaurantId String          @map("restaurant_id")
+  menuItemId   String          @map("menu_item_id")
+  stationId    String          @map("station_id")
+  qty          Int
+  price        Int
+  note         String?
+  status       OrderItemStatus @default(PENDING)
+
+  order      Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem   @relation(fields: [menuItemId], references: [id])
+  station    Station    @relation(fields: [stationId], references: [id])
+
+  @@index([orderId])
+  @@index([restaurantId, menuItemId])
+  @@index([stationId, status])
+  @@map("order_items")
+}
+
+model PrintJob {
+  id           String         @id @default(uuid())
+  orderId      String         @map("order_id")
+  restaurantId String         @map("restaurant_id")
+  stationId    String         @map("station_id")
+  payload      Json
+  status       PrintJobStatus @default(PENDING)
+  attempts     Int            @default(0)
+  createdAt    DateTime       @default(now()) @map("created_at")
+
+  order      Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  station    Station    @relation(fields: [stationId], references: [id])
+
+  @@index([restaurantId, status])
+  @@index([stationId, status])
+  @@map("print_jobs")
+}
+
+model Discount {
+  id           String         @id @default(uuid())
+  restaurantId String         @map("restaurant_id")
+  type         DiscountType
+  value        Int
+  target       DiscountTarget
+  menuItemId   String?        @map("menu_item_id")
+  validFrom    DateTime       @map("valid_from")
+  validTo      DateTime       @map("valid_to")
+  isActive     Boolean        @default(true) @map("is_active")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem?  @relation(fields: [menuItemId], references: [id])
+
+  @@index([restaurantId, isActive, validFrom, validTo])
+  @@map("discounts")
+}
+
+model Expense {
+  id           String   @id @default(uuid())
+  restaurantId String   @map("restaurant_id")
+  amount       Int
+  category     String
+  note         String?
+  date         DateTime
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@index([restaurantId, date])
+  @@map("expenses")
+}

@@ -1,0 +1,92 @@
+{
+  "common": {
+    "appName": "Superadmin",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "edit": "Tahrirlash",
+    "add": "Qo'shish",
+    "search": "Qidirish",
+    "loading": "Yuklanmoqda...",
+    "noResults": "Natija topilmadi",
+    "actions": "Amallar",
+    "confirm": "Tasdiqlash",
+    "close": "Yopish",
+    "status": "Holat",
+    "name": "Nomi",
+    "phone": "Telefon",
+    "address": "Manzil",
+    "createdAt": "Yaratilgan sana",
+    "back": "Orqaga",
+    "logout": "Chiqish",
+    "language": "Til",
+    "error": "Xatolik yuz berdi",
+    "success": "Muvaffaqiyatli bajarildi",
+    "rowsTotal": "ta qator"
+  },
+  "nav": {
+    "dashboard": "Boshqaruv paneli",
+    "restaurants": "Restoranlar",
+    "monitoring": "Monitoring",
+    "settings": "Sozlamalar"
+  },
+  "auth": {
+    "loginTitle": "Superadmin panelga kirish",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "loginButton": "Kirish",
+    "loginError": "Telefon raqami yoki parol noto'g'ri",
+    "notSuperadmin": "Bu hisob superadmin emas",
+    "accountBlocked": "Hisobingiz bloklangan",
+    "validation": {
+      "required": "Bu maydon majburiy",
+      "phoneFormat": "Telefon raqami +998XXXXXXXXX formatida bo'lishi kerak",
+      "passwordMin": "Parol kamida 6 belgidan iborat bo'lishi kerak"
+    }
+  },
+  "dashboard": {
+    "totalRestaurants": "Jami restoranlar",
+    "activeRestaurants": "Faol restoranlar",
+    "blockedRestaurants": "Bloklangan restoranlar",
+    "totalRevenue": "Umumiy tushum",
+    "totalOrders": "Jami buyurtmalar",
+    "monthlyRevenue": "Oylik tushum dinamikasi",
+    "restaurantComparison": "Restoranlar taqqoslash"
+  },
+  "restaurants": {
+    "title": "Restoranlar",
+    "addRestaurant": "Restoran qo'shish",
+    "addRestaurantDescription": "Yangi restoran uchun ma'lumotlarni kiriting",
+    "editRestaurant": "Restoranni tahrirlash",
+    "tariff": "Tarif",
+    "lastHeartbeat": "Oxirgi aloqa",
+    "orderCount": "Buyurtmalar soni",
+    "block": "Bloklash",
+    "unblock": "Blokdan chiqarish",
+    "active": "Faol",
+    "blocked": "Bloklangan",
+    "createAdmin": "Admin yaratish",
+    "createAdminDescription": "Ushbu restoran uchun yangi admin hisobini yarating",
+    "adminCreated": "Admin muvaffaqiyatli yaratildi",
+    "phoneInUse": "Bu telefon raqami allaqachon ro'yxatdan o'tgan",
+    "detail": "Restoran tafsilotlari",
+    "admins": "Adminlar",
+    "waiters": "Ofitsiantlar",
+    "staffCounts": "Xodimlar soni",
+    "avgCheck": "O'rtacha chek",
+    "revenueTrend": "Tushum dinamikasi (30 kun)",
+    "changeTariff": "Tarifni o'zgartirish"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "description": "Har bir restoran serverining jonli holati (har safar tasodifiy yangilanadi)",
+    "online": "Onlayn",
+    "offline": "Oflayn",
+    "lastSync": "Oxirgi sinxronizatsiya"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "profile": "Profil",
+    "role": "Rol"
+  }
+}

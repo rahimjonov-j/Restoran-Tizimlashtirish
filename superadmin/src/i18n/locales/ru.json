@@ -1,0 +1,92 @@
+{
+  "common": {
+    "appName": "Суперадмин",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "add": "Добавить",
+    "search": "Поиск",
+    "loading": "Загрузка...",
+    "noResults": "Результатов не найдено",
+    "actions": "Действия",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "status": "Статус",
+    "name": "Название",
+    "phone": "Телефон",
+    "address": "Адрес",
+    "createdAt": "Дата создания",
+    "back": "Назад",
+    "logout": "Выход",
+    "language": "Язык",
+    "error": "Произошла ошибка",
+    "success": "Успешно выполнено",
+    "rowsTotal": "строк"
+  },
+  "nav": {
+    "dashboard": "Панель управления",
+    "restaurants": "Рестораны",
+    "monitoring": "Мониторинг",
+    "settings": "Настройки"
+  },
+  "auth": {
+    "loginTitle": "Вход в панель суперадмина",
+    "phone": "Номер телефона",
+    "password": "Пароль",
+    "loginButton": "Войти",
+    "loginError": "Неверный номер телефона или пароль",
+    "notSuperadmin": "Этот аккаунт не является суперадмином",
+    "accountBlocked": "Ваш аккаунт заблокирован",
+    "validation": {
+      "required": "Это поле обязательно",
+      "phoneFormat": "Номер телефона должен быть в формате +998XXXXXXXXX",
+      "passwordMin": "Пароль должен содержать не менее 6 символов"
+    }
+  },
+  "dashboard": {
+    "totalRestaurants": "Всего ресторанов",
+    "activeRestaurants": "Активные рестораны",
+    "blockedRestaurants": "Заблокированные рестораны",
+    "totalRevenue": "Общая выручка",
+    "totalOrders": "Всего заказов",
+    "monthlyRevenue": "Динамика выручки по месяцам",
+    "restaurantComparison": "Сравнение ресторанов"
+  },
+  "restaurants": {
+    "title": "Рестораны",
+    "addRestaurant": "Добавить ресторан",
+    "addRestaurantDescription": "Введите данные нового ресторана",
+    "editRestaurant": "Изменить ресторан",
+    "tariff": "Тариф",
+    "lastHeartbeat": "Последняя связь",
+    "orderCount": "Количество заказов",
+    "block": "Заблокировать",
+    "unblock": "Разблокировать",
+    "active": "Активен",
+    "blocked": "Заблокирован",
+    "createAdmin": "Создать администратора",
+    "createAdminDescription": "Создайте новый аккаунт администратора для этого ресторана",
+    "adminCreated": "Администратор успешно создан",
+    "phoneInUse": "Этот номер телефона уже зарегистрирован",
+    "detail": "Детали ресторана",
+    "admins": "Администраторы",
+    "waiters": "Официанты",
+    "staffCounts": "Количество персонала",
+    "avgCheck": "Средний чек",
+    "revenueTrend": "Динамика выручки (30 дней)",
+    "changeTariff": "Изменить тариф"
+  },
+  "monitoring": {
+    "title": "Мониторинг",
+    "description": "Живой статус серверов каждого ресторана (случайно обновляется при каждом запросе)",
+    "online": "Онлайн",
+    "offline": "Офлайн",
+    "lastSync": "Последняя синхронизация"
+  },
+  "settings": {
+    "title": "Настройки",
+    "profile": "Профиль",
+    "role": "Роль"
+  }
+}

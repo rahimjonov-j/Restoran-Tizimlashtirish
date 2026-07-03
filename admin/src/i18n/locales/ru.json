@@ -1,0 +1,139 @@
+{
+  "common": {
+    "appName": "Админ",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "add": "Добавить",
+    "search": "Поиск",
+    "loading": "Загрузка...",
+    "noResults": "Результатов не найдено",
+    "actions": "Действия",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "status": "Статус",
+    "name": "Название",
+    "phone": "Телефон",
+    "address": "Адрес",
+    "createdAt": "Дата создания",
+    "back": "Назад",
+    "logout": "Выход",
+    "language": "Язык",
+    "error": "Произошла ошибка",
+    "success": "Успешно выполнено",
+    "from": "С",
+    "to": "По",
+    "all": "Все",
+    "export": "Экспорт"
+  },
+  "nav": {
+    "dashboard": "Панель управления",
+    "menu": "Меню",
+    "orders": "Заказы",
+    "waiters": "Официанты",
+    "reports": "Отчёты",
+    "discounts": "Скидки",
+    "stations": "Станции",
+    "tables": "Столы",
+    "settings": "Настройки"
+  },
+  "auth": {
+    "loginTitle": "Вход в панель администратора",
+    "phone": "Номер телефона",
+    "password": "Пароль",
+    "loginButton": "Войти",
+    "loginError": "Неверный номер телефона или пароль",
+    "selectRestaurantTitle": "Выберите ресторан",
+    "selectRestaurantButton": "Выбрать",
+    "restaurantBlockedNote": "Этот ресторан заблокирован, выбрать нельзя"
+  },
+  "dashboard": {
+    "todayRevenue": "Выручка за сегодня",
+    "todayOrders": "Заказы за сегодня",
+    "avgCheck": "Средний чек",
+    "expenses": "Расходы",
+    "netProfit": "Чистая прибыль",
+    "weeklyRevenue": "Выручка за неделю",
+    "topItems": "Популярные блюда",
+    "activeTables": "Активные столы"
+  },
+  "menu": {
+    "title": "Меню",
+    "addItem": "Добавить блюдо",
+    "editItem": "Изменить блюдо",
+    "price": "Цена",
+    "category": "Категория",
+    "station": "Станция",
+    "imageUrl": "Ссылка на изображение",
+    "available": "В продаже",
+    "stopList": "Стоп-лист"
+  },
+  "orders": {
+    "title": "Заказы",
+    "table": "Стол",
+    "waiter": "Официант",
+    "total": "Сумма",
+    "discount": "Скидка",
+    "date": "Дата",
+    "detail": "Детали заказа",
+    "items": "Блюда",
+    "note": "Комментарий"
+  },
+  "waiters": {
+    "title": "Официанты",
+    "addWaiter": "Добавить официанта",
+    "block": "Заблокировать",
+    "unblock": "Разблокировать",
+    "resetPin": "Сбросить PIN",
+    "pinReset": "Новый PIN",
+    "ranking": "Рейтинг",
+    "orderCount": "Количество заказов",
+    "totalRevenue": "Общая сумма",
+    "avgCheck": "Средний чек"
+  },
+  "reports": {
+    "title": "Отчёты",
+    "revenue": "Выручка",
+    "topItems": "Самые продаваемые",
+    "bottomItems": "Наименее продаваемые",
+    "expenseVsRevenue": "Выручка и расходы",
+    "addExpense": "Добавить расход",
+    "amount": "Сумма",
+    "category": "Категория"
+  },
+  "discounts": {
+    "title": "Скидки",
+    "addDiscount": "Создать скидку",
+    "type": "Тип",
+    "percent": "Процент",
+    "amount": "Сумма",
+    "target": "Применяется к",
+    "item": "Блюдо",
+    "order": "Весь чек",
+    "validFrom": "Дата начала",
+    "validTo": "Дата окончания"
+  },
+  "stations": {
+    "title": "Станции и принтеры",
+    "addStation": "Добавить станцию",
+    "printerIp": "IP принтера",
+    "printerPort": "Порт принтера",
+    "failedJobs": "Неудачные печати",
+    "retry": "Повторить"
+  },
+  "tables": {
+    "title": "Столы",
+    "addTable": "Добавить стол",
+    "hall": "Зал",
+    "number": "Номер",
+    "free": "Свободен",
+    "occupied": "Занят",
+    "billRequested": "Запрошен счёт"
+  },
+  "settings": {
+    "title": "Настройки",
+    "profile": "Профиль",
+    "restaurantName": "Название ресторана"
+  }
+}

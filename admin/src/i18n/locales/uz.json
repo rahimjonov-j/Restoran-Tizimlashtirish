@@ -1,0 +1,139 @@
+{
+  "common": {
+    "appName": "Admin",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "edit": "Tahrirlash",
+    "add": "Qo'shish",
+    "search": "Qidirish",
+    "loading": "Yuklanmoqda...",
+    "noResults": "Natija topilmadi",
+    "actions": "Amallar",
+    "confirm": "Tasdiqlash",
+    "close": "Yopish",
+    "status": "Holat",
+    "name": "Nomi",
+    "phone": "Telefon",
+    "address": "Manzil",
+    "createdAt": "Yaratilgan sana",
+    "back": "Orqaga",
+    "logout": "Chiqish",
+    "language": "Til",
+    "error": "Xatolik yuz berdi",
+    "success": "Muvaffaqiyatli bajarildi",
+    "from": "Dan",
+    "to": "Gacha",
+    "all": "Barchasi",
+    "export": "Eksport"
+  },
+  "nav": {
+    "dashboard": "Boshqaruv paneli",
+    "menu": "Menyu",
+    "orders": "Buyurtmalar",
+    "waiters": "Afitsiantlar",
+    "reports": "Hisobotlar",
+    "discounts": "Chegirmalar",
+    "stations": "Stansiyalar",
+    "tables": "Stollar",
+    "settings": "Sozlamalar"
+  },
+  "auth": {
+    "loginTitle": "Admin panelga kirish",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "loginButton": "Kirish",
+    "loginError": "Telefon raqami yoki parol noto'g'ri",
+    "selectRestaurantTitle": "Restoranni tanlang",
+    "selectRestaurantButton": "Tanlash",
+    "restaurantBlockedNote": "Bu restoran bloklangan, tanlab bo'lmaydi"
+  },
+  "dashboard": {
+    "todayRevenue": "Bugungi tushum",
+    "todayOrders": "Bugungi buyurtmalar",
+    "avgCheck": "O'rtacha chek",
+    "expenses": "Xarajatlar",
+    "netProfit": "Sof foyda",
+    "weeklyRevenue": "Haftalik tushum",
+    "topItems": "Eng ko'p sotilgan taomlar",
+    "activeTables": "Faol stollar"
+  },
+  "menu": {
+    "title": "Menyu",
+    "addItem": "Taom qo'shish",
+    "editItem": "Taomni tahrirlash",
+    "price": "Narxi",
+    "category": "Kategoriya",
+    "station": "Stansiya",
+    "imageUrl": "Rasm havolasi",
+    "available": "Sotuvda",
+    "stopList": "Sotuvdan to'xtatilgan"
+  },
+  "orders": {
+    "title": "Buyurtmalar",
+    "table": "Stol",
+    "waiter": "Afitsiant",
+    "total": "Summa",
+    "discount": "Chegirma",
+    "date": "Sana",
+    "detail": "Buyurtma tafsilotlari",
+    "items": "Taomlar",
+    "note": "Izoh"
+  },
+  "waiters": {
+    "title": "Afitsiantlar",
+    "addWaiter": "Afitsiant qo'shish",
+    "block": "Bloklash",
+    "unblock": "Blokdan chiqarish",
+    "resetPin": "PIN kodni yangilash",
+    "pinReset": "Yangi PIN",
+    "ranking": "Reyting",
+    "orderCount": "Buyurtmalar soni",
+    "totalRevenue": "Jami summa",
+    "avgCheck": "O'rtacha chek"
+  },
+  "reports": {
+    "title": "Hisobotlar",
+    "revenue": "Tushum",
+    "topItems": "Eng ko'p sotilgan",
+    "bottomItems": "Eng kam sotilgan",
+    "expenseVsRevenue": "Tushum va xarajatlar",
+    "addExpense": "Xarajat qo'shish",
+    "amount": "Summa",
+    "category": "Turkum"
+  },
+  "discounts": {
+    "title": "Chegirmalar",
+    "addDiscount": "Chegirma yaratish",
+    "type": "Turi",
+    "percent": "Foiz",
+    "amount": "Summa",
+    "target": "Qo'llanilishi",
+    "item": "Taom",
+    "order": "Butun chek",
+    "validFrom": "Boshlanish sanasi",
+    "validTo": "Tugash sanasi"
+  },
+  "stations": {
+    "title": "Stansiyalar va printerlar",
+    "addStation": "Stansiya qo'shish",
+    "printerIp": "Printer IP",
+    "printerPort": "Printer porti",
+    "failedJobs": "Muvaffaqiyatsiz chop etishlar",
+    "retry": "Qayta urinish"
+  },
+  "tables": {
+    "title": "Stollar",
+    "addTable": "Stol qo'shish",
+    "hall": "Zal",
+    "number": "Raqami",
+    "free": "Bo'sh",
+    "occupied": "Band",
+    "billRequested": "Hisob so'ralgan"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "profile": "Profil",
+    "restaurantName": "Restoran nomi"
+  }
+}
