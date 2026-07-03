@@ -64,7 +64,7 @@ export function RestaurantDetailPage() {
         <CardHeader>
           <CardTitle>{t('restaurants.detail')}</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <CardContent className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div>
             <p className="text-sm text-muted-foreground">{t('address')}</p>
             <p className="font-medium">{restaurant.address}</p>
@@ -108,7 +108,7 @@ export function RestaurantDetailPage() {
         <Skeleton className="h-80 w-full" />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard label={t('dashboard.totalOrders')} value={stats.totalOrders} />
             <StatCard label={t('dashboard.totalRevenue')} value={formatMoney(stats.totalRevenue)} />
             <StatCard label={t('restaurants.avgCheck')} value={formatMoney(stats.avgCheck)} />

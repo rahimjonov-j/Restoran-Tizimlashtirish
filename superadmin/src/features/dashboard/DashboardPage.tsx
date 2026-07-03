@@ -31,7 +31,7 @@ export function DashboardPage() {
   if (isLoading || !data) {
     return (
       <div className="space-y-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-24 w-full" />
           ))}
@@ -46,7 +46,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold tracking-tight">{t('nav.dashboard')}</h1>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <StatCard
           label={t('dashboard.totalRestaurants')}
           value={data.totalRestaurants}

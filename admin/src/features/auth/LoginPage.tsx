@@ -115,6 +115,10 @@ export function LoginPage() {
               </Button>
             </form>
           </Form>
+          <div className="mt-4 rounded-md border border-dashed p-3 text-center text-xs text-muted-foreground">
+            Demo kirish: <span className="font-medium text-foreground">+998907654321</span> /{' '}
+            <span className="font-medium text-foreground">demo1234</span>
+          </div>
         </CardContent>
       </Card>
     </div>

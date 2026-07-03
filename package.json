@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter backend --filter superadmin --filter admin dev",
+    "dev": "pnpm --parallel --filter superadmin --filter admin dev",
     "dev:backend": "pnpm --filter backend dev",
     "dev:superadmin": "pnpm --filter superadmin dev",
     "dev:admin": "pnpm --filter admin dev",

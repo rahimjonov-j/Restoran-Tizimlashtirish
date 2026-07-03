@@ -27,7 +27,7 @@ export function WaiterStatsPage() {
       {isLoading ? (
         <Skeleton className="h-40 w-full" />
       ) : waiter ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-4">
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm text-muted-foreground">{t('waiters.orderCount')}</CardTitle>

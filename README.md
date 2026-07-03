@@ -6,6 +6,33 @@ Redis/BullMQ), **superadmin** paneli (platforma bo'ylab barcha restoranlarni bos
 keyingi bosqichda qo'shiladi — backend unga allaqachon tayyor (`POST /orders`, `GET /menu`,
 `GET /tables`, PIN maydonlari).
 
+## Demo rejim (backend hozircha o'chirilgan)
+
+`admin` va `superadmin` panellari hozir **backendga ulanmagan holda** ishlaydi — barcha
+so'rovlar (`admin/src/lib/api-client.ts` va `superadmin/src/lib/api-client.ts`) real
+tarmoq chaqiruvi o'rniga brauzer xotirasidagi demo ma'lumotlarni qaytaradi
+(`admin/src/mocks/db.ts`, `superadmin/src/mocks/db.ts`). Backend jamoasi tomonidan
+tayyorlanmoqda; tayyor bo'lgach, shu ikkita `api-client.ts` faylini qayta haqiqiy axios
+klientiga almashtirib ulash kifoya.
+
+Demo kirish ma'lumotlari:
+
+| Panel | Telefon | Parol |
+|---|---|---|
+| Superadmin | `+998901234567` | `demo1234` |
+| Admin (Osiyo Taomlari) | `+998907654321` | `demo1234` |
+
+Ishga tushirish uchun Docker/Postgres/Redis shart emas:
+
+```bash
+pnpm install
+pnpm dev:admin        # http://localhost:5174
+pnpm dev:superadmin   # http://localhost:5173
+```
+
+`pnpm dev` (backendsiz, faqat ikkita panel) ham xuddi shu ikkalasini parallel ishga tushiradi.
+Quyidagi "Ishga tushirish" bo'limi backend ham qo'shilgandan keyingi to'liq oqim uchun.
+
 ## Struktura
 
 ```

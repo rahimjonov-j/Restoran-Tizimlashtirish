@@ -31,7 +31,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">{t('nav.dashboard')}</h1>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         {summary.isLoading ? (
           Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-28 w-full" />)
         ) : (

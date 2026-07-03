@@ -85,7 +85,7 @@ export function MenuPage() {
       </Tabs>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-48 w-full" />
           ))}
@@ -93,7 +93,7 @@ export function MenuPage() {
       ) : filteredItems.length === 0 ? (
         <p className="py-12 text-center text-sm text-muted-foreground">{t('noResults')}</p>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
           {filteredItems.map((item) => (
             <Card key={item.id} className={!item.isAvailable ? 'opacity-70' : undefined}>
               <div className="flex h-32 items-center justify-center overflow-hidden rounded-t-lg bg-muted">
