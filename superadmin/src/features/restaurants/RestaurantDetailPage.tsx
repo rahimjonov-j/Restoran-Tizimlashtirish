@@ -16,8 +16,6 @@ import { formatDate, formatMoney } from '@/lib/utils';
 import { TariffSelect } from './TariffSelect';
 import { CreateAdminDialog } from './CreateAdminDialog';
 
-const PRIMARY = '#1B7A43';
-
 export function RestaurantDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation('common');
@@ -29,7 +27,7 @@ export function RestaurantDetailPage() {
 
   if (restaurantLoading || !restaurant) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 animate-fade-up">
         <Skeleton className="h-8 w-48" />
         <Skeleton className="h-40 w-full" />
         <Skeleton className="h-80 w-full" />
@@ -47,9 +45,9 @@ export function RestaurantDetailPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" onClick={() => navigate('/restaurants')}>
+        <Button variant="ghost" size="icon" onClick={() => navigate('/restaurants')} className="rounded-full">
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <h1 className="text-2xl font-semibold tracking-tight">{restaurant.name}</h1>
@@ -64,21 +62,21 @@ export function RestaurantDetailPage() {
         <CardHeader>
           <CardTitle>{t('restaurants.detail')}</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div>
-            <p className="text-sm text-muted-foreground">{t('address')}</p>
-            <p className="font-medium">{restaurant.address}</p>
+        <CardContent className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">{t('address')}</p>
+            <p className="font-medium text-sm">{restaurant.address}</p>
           </div>
-          <div>
-            <p className="text-sm text-muted-foreground">{t('phone')}</p>
-            <p className="font-medium">{restaurant.phone}</p>
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">{t('phone')}</p>
+            <p className="font-medium text-sm">{restaurant.phone}</p>
           </div>
-          <div>
-            <p className="text-sm text-muted-foreground">{t('createdAt')}</p>
-            <p className="font-medium">{formatDate(restaurant.createdAt)}</p>
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">{t('createdAt')}</p>
+            <p className="font-medium text-sm">{formatDate(restaurant.createdAt)}</p>
           </div>
-          <div className="space-y-1.5">
-            <p className="text-sm text-muted-foreground">{t('restaurants.changeTariff')}</p>
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">{t('restaurants.changeTariff')}</p>
             <TariffSelect restaurantId={restaurant.id} tariff={restaurant.tariff} />
           </div>
         </CardContent>
@@ -127,15 +125,15 @@ export function RestaurantDetailPage() {
                 <AreaChart data={stats.revenueTrend} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
                   <defs>
                     <linearGradient id="detailRevenueFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={PRIMARY} stopOpacity={0.18} />
-                      <stop offset="100%" stopColor={PRIMARY} stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.15} />
+                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
+                  <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3" />
                   <XAxis
                     dataKey="date"
                     tickLine={false}
-                    axisLine={{ stroke: 'hsl(var(--border))' }}
+                    axisLine={false}
                     tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11 }}
                     minTickGap={24}
                   />
@@ -151,7 +149,7 @@ export function RestaurantDetailPage() {
                     type="monotone"
                     dataKey="revenue"
                     name={t('dashboard.totalRevenue')}
-                    stroke={PRIMARY}
+                    stroke="hsl(var(--primary))"
                     strokeWidth={2}
                     fill="url(#detailRevenueFill)"
                   />
@@ -169,7 +167,7 @@ export function RestaurantDetailPage() {
         </CardHeader>
         <CardContent>
           <Table>
-            <TableHeader>
+            <TableHeader className="bg-muted/30">
               <TableRow>
                 <TableHead>{t('name')}</TableHead>
                 <TableHead>{t('phone')}</TableHead>
@@ -184,8 +182,8 @@ export function RestaurantDetailPage() {
                   </TableCell>
                 </TableRow>
               ) : (
-                restaurant.admins.map((admin) => (
-                  <TableRow key={admin.id}>
+                restaurant.admins.map((admin, index) => (
+                  <TableRow key={admin.id} className={index % 2 === 1 ? 'bg-muted/20' : ''}>
                     <TableCell className="font-medium">{admin.name}</TableCell>
                     <TableCell>{admin.phone}</TableCell>
                     <TableCell>

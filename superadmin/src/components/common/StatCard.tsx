@@ -12,11 +12,11 @@ interface StatCardProps {
 
 export function StatCard({ label, value, icon, trend, className }: StatCardProps) {
   return (
-    <Card className={cn(className)}>
+    <Card className={cn('group hover:-translate-y-0.5 transition-all duration-200', className)}>
       <CardContent className="flex items-start justify-between gap-3 p-5">
         <div className="space-y-1.5">
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="text-2xl font-semibold tracking-tight">{value}</p>
+          <p className="text-sm text-muted-foreground/80 font-medium">{label}</p>
+          <p className="text-2xl font-bold tracking-tight">{value}</p>
           {trend && (
             <p
               className={cn(
@@ -31,7 +31,7 @@ export function StatCard({ label, value, icon, trend, className }: StatCardProps
           )}
         </div>
         {icon && (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 text-primary group-hover:scale-110 group-hover:from-primary/20 group-hover:to-primary/10 transition-all duration-200">
             {icon}
           </div>
         )}

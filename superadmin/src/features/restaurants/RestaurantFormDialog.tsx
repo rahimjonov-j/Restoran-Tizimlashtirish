@@ -17,6 +17,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 function buildSchema(t: (key: string) => string) {
   return z.object({
@@ -118,9 +119,19 @@ export function RestaurantFormDialog() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t('restaurants.tariff')}</FormLabel>
-                  <FormControl>
-                    <Input {...field} />
-                  </FormControl>
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="basic">basic</SelectItem>
+                      <SelectItem value="standard">standard</SelectItem>
+                      <SelectItem value="premium">premium</SelectItem>
+                      <SelectItem value="enterprise">enterprise</SelectItem>
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
