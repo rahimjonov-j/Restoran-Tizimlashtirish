@@ -1,0 +1,89 @@
+{
+  "common": {
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "delete": "O'chirish",
+    "search": "Qidirish",
+    "back": "Orqaga",
+    "loading": "Yuklanmoqda...",
+    "retry": "Qayta urinish",
+    "add": "Qo'shish",
+    "confirm": "Tasdiqlash",
+    "close": "Yopish",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "minutesShort": "daq"
+  },
+  "auth": {
+    "enterPin": "PIN kodni kiriting",
+    "wrongPin": "PIN noto'g'ri",
+    "attemptsLeft": "{{count}} ta urinish qoldi",
+    "locked": "Juda ko'p urinish. {{seconds}} soniyadan keyin qayta urining",
+    "logout": "Chiqish"
+  },
+  "tables": {
+    "title": "Stollar",
+    "tablesTab": "Stollar",
+    "myOrdersTab": "Buyurtmalarim",
+    "free": "Bo'sh",
+    "occupied": "Band",
+    "billRequested": "Hisob so'ralgan",
+    "tableNumber": "Stol {{number}}"
+  },
+  "menu": {
+    "title": "Menyu",
+    "searchPlaceholder": "Taom qidirish",
+    "outOfStock": "Tugagan",
+    "itemNote": "Izoh",
+    "notePlaceholder": "Masalan: yaxshiroq qovurilgan",
+    "quickNotes": {
+      "NO_ONION": "Piyozsiz",
+      "SPICY": "Achchiq",
+      "NOT_SPICY": "Achchiqsiz",
+      "SEPARATE_DISH": "Alohida idishda"
+    },
+    "addToCart": "Savatga",
+    "categories": "Kategoriyalar"
+  },
+  "cart": {
+    "title": "Savat",
+    "itemsCount": "{{count}} ta taom",
+    "total": "Jami",
+    "send": "JO'NATISH",
+    "sent": "Yuborildi",
+    "empty": "Savat bo'sh",
+    "viewCart": "Ko'rish",
+    "removeConfirm": "O'chirilsinmi?"
+  },
+  "orders": {
+    "title": "Buyurtma",
+    "sent": "Yuborildi",
+    "preparing": "Tayyorlanmoqda",
+    "ready": "Tayyor",
+    "addItems": "Taom qo'shish",
+    "requestBill": "Hisob so'rash",
+    "billRequested": "Hisob so'ralgan",
+    "myOrders": "Mening buyurtmalarim",
+    "todayTotal": "Bugungi jami",
+    "todayCount": "{{count}} ta buyurtma",
+    "table": "Stol",
+    "time": "Vaqt",
+    "status": "Holat",
+    "pending": "Kutilmoqda",
+    "waitingForConnection": "Aloqa kutilmoqda",
+    "open": "Ochiq",
+    "closed": "Yopilgan",
+    "empty": "Bugun buyurtmalar yo'q"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "language": "Til",
+    "offlineSimulation": "Oflayn simulyatsiya (dev)",
+    "logout": "Chiqish"
+  },
+  "connectivity": {
+    "online": "Ulangan",
+    "offline": "Oflayn",
+    "syncing": "Sinxronlanmoqda"
+  }
+}

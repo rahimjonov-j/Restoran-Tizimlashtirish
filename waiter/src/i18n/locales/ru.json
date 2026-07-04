@@ -1,0 +1,89 @@
+{
+  "common": {
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "search": "Поиск",
+    "back": "Назад",
+    "loading": "Загрузка...",
+    "retry": "Повторить",
+    "add": "Добавить",
+    "confirm": "Подтвердить",
+    "close": "Закрыть",
+    "yes": "Да",
+    "no": "Нет",
+    "minutesShort": "мин"
+  },
+  "auth": {
+    "enterPin": "Введите PIN-код",
+    "wrongPin": "Неверный PIN",
+    "attemptsLeft": "Осталось попыток: {{count}}",
+    "locked": "Слишком много попыток. Повторите через {{seconds}} сек",
+    "logout": "Выйти"
+  },
+  "tables": {
+    "title": "Столы",
+    "tablesTab": "Столы",
+    "myOrdersTab": "Мои заказы",
+    "free": "Свободен",
+    "occupied": "Занят",
+    "billRequested": "Запрошен счёт",
+    "tableNumber": "Стол {{number}}"
+  },
+  "menu": {
+    "title": "Меню",
+    "searchPlaceholder": "Поиск блюда",
+    "outOfStock": "Закончилось",
+    "itemNote": "Комментарий",
+    "notePlaceholder": "Например: хорошо прожарить",
+    "quickNotes": {
+      "NO_ONION": "Без лука",
+      "SPICY": "Острое",
+      "NOT_SPICY": "Не острое",
+      "SEPARATE_DISH": "Отдельно"
+    },
+    "addToCart": "В корзину",
+    "categories": "Категории"
+  },
+  "cart": {
+    "title": "Корзина",
+    "itemsCount": "{{count}} блюд",
+    "total": "Итого",
+    "send": "ОТПРАВИТЬ",
+    "sent": "Отправлено",
+    "empty": "Корзина пуста",
+    "viewCart": "Смотреть",
+    "removeConfirm": "Удалить?"
+  },
+  "orders": {
+    "title": "Заказ",
+    "sent": "Отправлено",
+    "preparing": "Готовится",
+    "ready": "Готово",
+    "addItems": "Добавить блюдо",
+    "requestBill": "Запросить счёт",
+    "billRequested": "Счёт запрошен",
+    "myOrders": "Мои заказы",
+    "todayTotal": "Итого за сегодня",
+    "todayCount": "{{count}} заказов",
+    "table": "Стол",
+    "time": "Время",
+    "status": "Статус",
+    "pending": "Ожидание",
+    "waitingForConnection": "Ожидание соединения",
+    "open": "Открыт",
+    "closed": "Закрыт",
+    "empty": "Сегодня заказов нет"
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": "Язык",
+    "offlineSimulation": "Симуляция офлайн (dev)",
+    "logout": "Выйти"
+  },
+  "connectivity": {
+    "online": "В сети",
+    "offline": "Офлайн",
+    "syncing": "Синхронизация"
+  }
+}

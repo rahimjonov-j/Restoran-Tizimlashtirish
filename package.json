@@ -6,11 +6,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter superadmin --filter admin dev",
+    "dev": "pnpm --parallel --filter superadmin --filter admin --filter waiter dev",
     "dev:superadmin": "pnpm --filter superadmin dev",
     "dev:admin": "pnpm --filter admin dev",
-    "build": "pnpm --filter superadmin build && pnpm --filter admin build",
-    "lint": "pnpm --filter superadmin lint && pnpm --filter admin lint",
-    "typecheck": "pnpm --filter superadmin typecheck && pnpm --filter admin typecheck"
+    "dev:waiter": "pnpm --filter waiter dev",
+    "build": "pnpm --filter superadmin build && pnpm --filter admin build && pnpm --filter waiter build",
+    "lint": "pnpm --filter superadmin lint && pnpm --filter admin lint && pnpm --filter waiter lint",
+    "typecheck": "pnpm --filter superadmin typecheck && pnpm --filter admin typecheck && pnpm --filter @restaurant-system/api-client typecheck && pnpm --filter waiter typecheck"
   }
 }

@@ -1,6 +1,8 @@
 packages:
   - "superadmin"
   - "admin"
+  - "waiter"
+  - "packages/*"
 allowBuilds:
   '@nestjs/core': true
   '@prisma/client': true
@@ -8,4 +10,5 @@ allowBuilds:
   bcrypt: true
   esbuild: true
   msgpackr-extract: true
+  msw: true
   prisma: true

@@ -77,8 +77,8 @@ export const categories: Category[] = [
 
 // ---------- Stations ----------
 export const stations: Station[] = [
-  { id: 'st-1', restaurantId: DEMO_RESTAURANT.id, name: 'Issiq sex', printerIp: '192.168.1.101', printerPort: 9100, isActive: true },
-  { id: 'st-2', restaurantId: DEMO_RESTAURANT.id, name: 'Salqin sex', printerIp: '192.168.1.102', printerPort: 9100, isActive: true },
+  { id: 'st-1', restaurantId: DEMO_RESTAURANT.id, name: 'Issiq bo\'lim', printerIp: '192.168.1.101', printerPort: 9100, isActive: true },
+  { id: 'st-2', restaurantId: DEMO_RESTAURANT.id, name: 'Salqin bo\'lim', printerIp: '192.168.1.102', printerPort: 9100, isActive: true },
   { id: 'st-3', restaurantId: DEMO_RESTAURANT.id, name: 'Bar', printerIp: null, printerPort: null, isActive: true },
 ];
 
